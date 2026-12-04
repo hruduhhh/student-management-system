@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-header">
+      <div>
+        <h1>Student management</h1>
+        <p class="page-note">Records are saved in this browser.</p>
+      </div>
+      <button class="button button-primary" id="add-student" type="button">
+        <span class="button-plus" aria-hidden="true">+</span> Add student
+      </button>
+    </header>
+
+    <section aria-label="Roster overview">
+      <dl class="metrics">
+        <div class="metric metric-total">
+          <dt>Total students</dt>
+          <dd id="total-count">0</dd>
+        </div>
+        <div class="metric metric-active">
+          <dt>Active students</dt>
+          <dd id="active-count">0</dd>
+        </div>
+        <div class="metric metric-inactive">
+          <dt>Inactive students</dt>
+          <dd id="inactive-count">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="roster" aria-labelledby="roster-title">
+      <header class="roster-header">
+        <h2 id="roster-title">Student roster</h2>
+        <div class="roster-controls">
+          <div class="search-control">
+            <label class="visually-hidden" for="search">Search students</label>
+            <input id="search" type="search" placeholder="Search students" autocomplete="off">
+          </div>
+          <label class="filter-control">
+            <span class="visually-hidden">Filter students by status</span>
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div class="table-wrap" id="student-table">
+        <table aria-labelledby="roster-title">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Student ID</th>
+              <th scope="col">Class</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="actions-heading">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="student-rows"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-mark" aria-hidden="true"></div>
+        <h3 id="empty-title">No students yet</h3>
+        <p id="empty-description">Add a student to start your roster.</p>
+        <button class="button button-primary" id="empty-add-student" type="button" hidden>Add student</button>
+      </div>
+
+      <footer class="roster-footer">
+        <span id="result-count" aria-live="polite" aria-atomic="true">0 students</span>
+      </footer>
+    </section>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <noscript><p class="noscript-message">Enable JavaScript to manage student records.</p></noscript>
+  </main>
+
+  <dialog class="panel-dialog" id="student-dialog" aria-labelledby="dialog-title">
+    <form id="student-form">
+      <h2 id="dialog-title">Add student</h2>
+      <div class="form-grid">
+        <label class="field field-wide">
+          <span>Full name</span>
+          <input id="student-name" name="name" maxlength="80" autocomplete="off" required autofocus>
+        </label>
+        <label class="field">
+          <span>Student ID</span>
+          <input id="student-id" name="id" maxlength="30" autocomplete="off" required>
+        </label>
+        <label class="field">
+          <span>Class</span>
+          <input id="student-class" name="class" maxlength="40" autocomplete="off" required>
+        </label>
+        <label class="field field-wide">
+          <span>Email <span class="field-optional">(optional)</span></span>
+          <input id="student-email" name="email" type="email" maxlength="120" autocomplete="off">
+        </label>
+        <label class="field field-wide">
+          <span>Status</span>
+          <select id="student-status" name="status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-student" type="button">Cancel</button>
+        <button class="button button-primary" id="save-student" type="submit">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="panel-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form id="delete-form">
+      <h2 id="delete-title">Delete student?</h2>
+      <p class="dialog-description" id="delete-description"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-delete" type="button" autofocus>Cancel</button>
+        <button class="button button-danger" type="submit">Delete student</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
